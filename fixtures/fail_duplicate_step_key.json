@@ -1,0 +1,48 @@
+{
+  "schema_version": "sop-release-demo-v1",
+  "template_id": "DEMO-SOP-001",
+  "version": "v1.2-demo",
+  "steps": [
+    {
+      "step_key": "intake",
+      "owner_role": "模拟受理岗",
+      "completion_criteria": "确认虚构登记单的状态已记录",
+      "materials": [
+        "演示登记单"
+      ],
+      "kb_article_ids": [
+        "KB-DEMO-001"
+      ]
+    },
+    {
+      "step_key": "intake",
+      "owner_role": "模拟复核岗",
+      "completion_criteria": "确认虚构复核结果已填入演示表",
+      "no_materials": true,
+      "kb_article_ids": [
+        "KB-DEMO-002"
+      ]
+    }
+  ],
+  "form_fields": [
+    {
+      "field_key": "record_status",
+      "type": "select",
+      "required": true
+    },
+    {
+      "field_key": "review_count",
+      "type": "integer",
+      "required": false
+    }
+  ],
+  "reporting_dependencies": [
+    "record_status",
+    "review_count"
+  ],
+  "change_log": "演示变更：补充复核动作和统计字段说明。",
+  "improvement_proposal_ids": [
+    "IMP-DEMO-001",
+    "IMP-DEMO-002"
+  ]
+}

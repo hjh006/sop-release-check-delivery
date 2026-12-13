@@ -1,0 +1,12 @@
+{
+  "articles": {
+    "KB-DEMO-001": "published",
+    "KB-DEMO-002": "published",
+    "KB-DEMO-DRAFT": "draft"
+  },
+  "proposals": {
+    "IMP-DEMO-001": "accepted",
+    "IMP-DEMO-002": "scheduled",
+    "IMP-DEMO-DRAFT": "draft"
+  }
+}

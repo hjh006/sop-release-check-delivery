@@ -1,0 +1,10 @@
+command	exit_code
+uname -srm	0
+python3 --version	0
+python3 -B -c 'import platform; print(platform.freedesktop_os_release().get("PRETTY_NAME", platform.system()))'	0
+python3 -B -c 'import ast, pathlib, sys; files=list(pathlib.Path(".").glob("*.py")); nodes=[n for f in files for n in ast.walk(ast.parse(f.read_text(encoding="utf-8")))]; imports={a.name.split(".")[0] for n in nodes if isinstance(n,ast.Import) for a in n.names} | {n.module.split(".")[0] for n in nodes if isinstance(n,ast.ImportFrom) and n.module}; print("External Python dependencies:", sorted(imports-sys.stdlib_module_names-{f.stem for f in files}))'	0
+python3 -B check_sop_release.py fixtures/pass.json	0
+python3 -B check_sop_release.py fixtures/fail_duplicate_step_key.json	1
+python3 -B check_sop_release.py fixtures/fail_unpublished_article.json	1
+python3 -B check_sop_release.py fixtures/fail_proposal_status.json	1
+python3 -B acceptance_test.py	0

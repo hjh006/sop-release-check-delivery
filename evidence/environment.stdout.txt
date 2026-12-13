@@ -1,0 +1,4 @@
+Linux 6.18.64 x86_64
+Python 3.12.16
+Debian GNU/Linux 13 (trixie)
+External Python dependencies: []

@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "input_profile": "sop-release-demo-v1",
+  "template_id": "DEMO-SOP-001",
+  "version": "v1.2-demo",
+  "summary": {
+    "pass": 10,
+    "fail": 1,
+    "manual": 13
+  },
+  "release_state": "failed_checks",
+  "items": [
+    {
+      "id": "C01",
+      "group": "内容完整性",
+      "check": "每步指定负责角色",
+      "method": "逐步核对 owner_role 为非空文本。",
+      "role": "SOP 编写人",
+      "remediation": "为缺漏步骤补上可执行的岗位角色。",
+      "mode": "auto",
+      "status": "pass",
+      "reason": "2 个步骤均填写负责角色"
+    },
+    {
+      "id": "C02",
+      "group": "内容完整性",
+      "check": "每步写明完成标准",
+      "method": "核对 completion_criteria 为非空文本。",
+      "role": "SOP 编写人",
+      "remediation": "补写可观察的完成条件或产出。",
+      "mode": "auto",
+      "status": "pass",
+      "reason": "2 个步骤均填写完成标准"
+    },
+    {
+      "id": "C03",
+      "group": "内容完整性",
+      "check": "每步列明所需材料",
+      "method": "核对有效材料清单或明确无需材料标记，并检查两者不冲突。",
+      "role": "SOP 编写人",
+      "remediation": "补齐材料，或明确无需材料后重查。",
+      "mode": "auto",
+      "status": "pass",
+      "reason": "2 个步骤均声明材料需求"
+    },
+    {
+      "id": "C04",
+      "group": "内容完整性",
+      "check": "引用的知识库文章存在",
+      "method": "按每步的文章 ID 查询本地知识库接口桩。",
+      "role": "知识库维护人",
+      "remediation": "更正引用 ID，或补齐缺失文章。",
+      "mode": "auto",
+      "status": "pass",
+      "reason": "本地桩找到全部 2 篇已声明文章"
+    },
+    {
+      "id": "C05",
+      "group": "内容完整性",
+      "check": "引用的知识库文章已发布",
+      "method": "查询已有文章的状态，确认均为 published。",
+      "role": "知识库维护人",
+      "remediation": "完成发布或替换为已发布的有效文章。",
+      "mode": "auto",
+      "status": "pass",
+      "reason": "本地桩中 2 篇已声明文章均为 published"
+    },
+    {
+      "id": "C06",
+      "group": "内容完整性",
+      "check": "步骤内容可读且材料适用",
+      "method": "抽核变更步骤与附件，确认正文、适用场景和材料版本一致。",
+      "role": "SOP 评审人",
+      "remediation": "补齐或更正材料，重做该步骤的评审。",
+      "mode": "manual",
+      "status": "manual",
+      "reason": "需要人工证据。抽核变更步骤与附件，确认正文、适用场景和材料版本一致。"
+    },
+    {
+      "id": "E01",
+      "group": "执行可行性",
+      "check": "SLA 与营业时间相容",
+      "method": "用营业日历核对 SLA 的起止、闭店及节假日样例，记录例外。",
+      "role": "现场运营负责人",
+      "remediation": "调整计时规则或补充值守和例外安排。",
+      "mode": "manual",
+      "status": "manual",
+      "reason": "需要人工证据。用营业日历核对 SLA 的起止、闭店及节假日样例，记录例外。"
+    },
+    {
+      "id": "E02",
+      "group": "执行可行性",
+      "check": "一线代表确认可执行",
+      "method": "查阅针对本版的评审纪要，核对代表角色、结论与遗留事项。",
+      "role": "一线代表",
+      "remediation": "安排补评，关闭阻塞意见后重新确认。",
+      "mode": "manual",
+      "status": "manual",
+      "reason": "需要人工证据。查阅针对本版的评审纪要，核对代表角色、结论与遗留事项。"
+    },
+    {
+      "id": "E03",
+      "group": "执行可行性",
+      "check": "人员和工具在执行时可用",
+      "method": "抽核班次、备岗和工具清单，确认变更步骤所需资源在岗可用。",
+      "role": "值班负责人",
+      "remediation": "确认备用人员或工具，重新验证受影响步骤。",
+      "mode": "manual",
+      "status": "manual",
+      "reason": "需要人工证据。抽核班次、备岗和工具清单，确认变更步骤所需资源在岗可用。"
+    },
+    {
+      "id": "E04",
+      "group": "执行可行性",
+      "check": "上下游交接责任清晰",
+      "method": "按变更流程走查交接，核对交出人、接收人和超时升级责任。",
+      "role": "流程负责人",
+      "remediation": "补写交接与升级动作并让双方确认。",
+      "mode": "manual",
+      "status": "manual",
+      "reason": "需要人工证据。按变更流程走查交接，核对交出人、接收人和超时升级责任。"
+    },
+    {
+      "id": "E05",
+      "group": "执行可行性",
+      "check": "异常与中断路径可执行",
+      "method": "用虚构场景走查拒收、超时或中断，记录分支和恢复动作。",
+      "role": "一线代表",
+      "remediation": "补齐异常及恢复步骤，重跑失败场景。",
+      "mode": "manual",
+      "status": "manual",
+      "reason": "需要人工证据。用虚构场景走查拒收、超时或中断，记录分支和恢复动作。"
+    },
+    {
+      "id": "E06",
+      "group": "执行可行性",
+      "check": "关键变更经过样例演练",
+      "method": "核对高影响步骤演练记录、预期和实际结果，确认遗留项归属。",
+      "role": "测试负责人",
+      "remediation": "补做演练并关闭阻塞问题。",
+      "mode": "manual",
+      "status": "manual",
+      "reason": "需要人工证据。核对高影响步骤演练记录、预期和实际结果，确认遗留项归属。"
+    },
+    {
+      "id": "D01",
+      "group": "数据与系统",
+      "check": "step_key 非空且唯一",
+      "method": "按同一版本的步骤列表检查空值及重复键。",
+      "role": "SOP 工作台维护人",
+      "remediation": "分配不重复的键，并同步相关引用。",
+      "mode": "auto",
+      "status": "fail",
+      "reason": "steps[1].step_key 与 steps[0] 重复"
+    },
+    {
+      "id": "D02",
+      "group": "数据与系统",
+      "check": "表单字段类型有效",
+      "method": "核对 type 属于示例格式支持的类型词表。",
+      "role": "表单维护人",
+      "remediation": "根据目标类型规范修正或补充字段类型。",
+      "mode": "auto",
+      "status": "pass",
+      "reason": "2 个表单字段类型均在演示格式允许列表中"
+    },
+    {
+      "id": "D03",
+      "group": "数据与系统",
+      "check": "表单必填标记有效",
+      "method": "逐字段核对 required 为 JSON 布尔值。",
+      "role": "表单维护人",
+      "remediation": "补录 true 或 false 并复核对应表单。",
+      "mode": "auto",
+      "status": "pass",
+      "reason": "2 个表单字段的 required 均为布尔值"
+    },
+    {
+      "id": "D04",
+      "group": "数据与系统",
+      "check": "复盘统计依赖字段保留",
+      "method": "将统计依赖字段键与本版表单字段键对照。",
+      "role": "数据负责人",
+      "remediation": "恢复字段或调整统计映射并复验。",
+      "mode": "auto",
+      "status": "pass",
+      "reason": "已申报的 2 个复盘依赖字段均保留"
+    },
+    {
+      "id": "D05",
+      "group": "数据与系统",
+      "check": "版本号按发布规则递增",
+      "method": "用 S6-SOPR-014 原文和上一有效版本比对，记录依据与结论。",
+      "role": "版本管理员",
+      "remediation": "取得规则原文，修正版本号并重新核对。",
+      "mode": "manual",
+      "status": "manual",
+      "reason": "未提供正式 S6-SOPR-014 规则和比对证据，示例版本值仅用于演示。"
+    },
+    {
+      "id": "D06",
+      "group": "数据与系统",
+      "check": "数据字段变更有兼容方案",
+      "method": "比照旧版导出和变更清单，核对历史记录、缺省值与回迁影响。",
+      "role": "数据负责人",
+      "remediation": "补齐兼容映射或回迁方案，完成样例复验。",
+      "mode": "manual",
+      "status": "manual",
+      "reason": "需要人工证据。比照旧版导出和变更清单，核对历史记录、缺省值与回迁影响。"
+    },
+    {
+      "id": "R01",
+      "group": "发布与沟通",
+      "check": "变更记录已填写",
+      "method": "检查 change_log 中存在有效的非空变更说明。",
+      "role": "版本管理员",
+      "remediation": "补写变更内容、影响和必要的迁移提示。",
+      "mode": "auto",
+      "status": "pass",
+      "reason": "change_log 有非空变更说明，内容充分性由负责人复核"
+    },
+    {
+      "id": "R02",
+      "group": "发布与沟通",
+      "check": "关联改进提案状态允许发布",
+      "method": "按提案 ID 查询本地接口桩，确认状态为 accepted 或 scheduled。",
+      "role": "改进流程负责人",
+      "remediation": "核实提案状态，处理未达条件的关联后重查。",
+      "mode": "auto",
+      "status": "pass",
+      "reason": "本地桩确认全部 2 项关联提案为 accepted 或 scheduled"
+    },
+    {
+      "id": "R03",
+      "group": "发布与沟通",
+      "check": "发布通知已起草",
+      "method": "查阅本版通知稿，确认面向对象、生效时间及改动摘要。",
+      "role": "发布协调人",
+      "remediation": "补写并复审通知稿。",
+      "mode": "manual",
+      "status": "manual",
+      "reason": "需要人工证据。查阅本版通知稿，确认面向对象、生效时间及改动摘要。"
+    },
+    {
+      "id": "R04",
+      "group": "发布与沟通",
+      "check": "试运行结论已归档",
+      "method": "核查试运行归档及结论，确认对应本版且包含遗留项处置。",
+      "role": "试运行负责人",
+      "remediation": "补归档，澄清遗留项并请负责人确认。",
+      "mode": "manual",
+      "status": "manual",
+      "reason": "需要人工证据。核查试运行归档及结论，确认对应本版且包含遗留项处置。"
+    },
+    {
+      "id": "R05",
+      "group": "发布与沟通",
+      "check": "发布窗口和回退负责人已确认",
+      "method": "核查发布安排、切回条件、可用旧版及对应责任人。",
+      "role": "发布负责人",
+      "remediation": "补齐窗口、回退步骤和责任人后再排期。",
+      "mode": "manual",
+      "status": "manual",
+      "reason": "需要人工证据。核查发布安排、切回条件、可用旧版及对应责任人。"
+    },
+    {
+      "id": "R06",
+      "group": "发布与沟通",
+      "check": "最终评审结论已留档",
+      "method": "汇总本版逐项结果、证据和例外决定，核对审批责任人。",
+      "role": "发布负责人",
+      "remediation": "关闭未处理失败项或保留有据的例外，重新评审。",
+      "mode": "manual",
+      "status": "manual",
+      "reason": "需要人工证据。汇总本版逐项结果、证据和例外决定，核对审批责任人。"
+    }
+  ]
+}

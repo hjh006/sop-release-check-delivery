@@ -1,0 +1,9 @@
+test_all_four_fixtures (__main__.AcceptanceTest.test_all_four_fixtures) ... ok
+test_checklist_contents_agree (__main__.AcceptanceTest.test_checklist_contents_agree) ... ok
+test_each_remaining_automatic_check_rejects_a_counterexample (__main__.AcceptanceTest.test_each_remaining_automatic_check_rejects_a_counterexample) ... ok
+test_input_errors_and_missing_argument (__main__.AcceptanceTest.test_input_errors_and_missing_argument) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.823s
+
+OK
